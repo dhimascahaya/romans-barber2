@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dashboard - Roman's Barber</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#171717",
+              secondary: "#525252",
+              "background-light": "#f8fafc",
+              "background-dark": "#000000",
+              "surface-dark": "#121212",
+            },
+            fontFamily: {
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 antialiased h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white dark:bg-surface-dark border-r border-gray-200 dark:border-white/10 flex flex-col z-20 shadow-xl">
+        <div class="p-6 border-b border-gray-100 dark:border-white/5 flex items-center gap-3">
+            <div class="size-8 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">admin_panel_settings</span>
+            </div>
+            <span class="font-black uppercase tracking-tight text-lg">Admin Panel</span>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto p-4 space-y-1">
+            <button onclick="switchTab('slider')" id="tab-slider" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-all text-left">
+                <span class="material-symbols-outlined">imagesmode</span>
+                Full Slider
+            </button>
+            <button onclick="switchTab('services')" id="tab-services" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-all text-left">
+                <span class="material-symbols-outlined">content_cut</span>
+                Services List
+            </button>
+            <button onclick="switchTab('gallery')" id="tab-gallery" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-all text-left">
+                <span class="material-symbols-outlined">photo_library</span>
+                Gallery
+            </button>
+            <button onclick="switchTab('info')" id="tab-info" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-all text-left">
+                <span class="material-symbols-outlined">storefront</span>
+                Info 
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-gray-100 dark:border-white/5">
+            <button onclick="logout()" class="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-red-500 bg-red-50 dark:bg-red-500/10 rounded-lg hover:bg-red-100 dark:hover:bg-red-500/20 transition-all">
+                <span class="material-symbols-outlined">logout</span>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto relative">
+        <header class="sticky top-0 z-10 bg-white/80 dark:bg-black/80 backdrop-blur-md border-b border-gray-200 dark:border-white/10 px-8 py-5 flex justify-between items-center">
+            <h1 id="page-title" class="text-2xl font-black uppercase tracking-tight">Dashboard</h1>
+            <a href="index.html" target="_blank" class="text-sm font-bold uppercase tracking-wider text-gray-500 hover:text-black dark:hover:text-white flex items-center gap-1">
+                View Site <span class="material-symbols-outlined text-base">open_in_new</span>
+            </a>
+        </header>
+
+        <div class="p-8 max-w-5xl mx-auto pb-20">
+            <!-- SLIDER SECTION -->
+            <div id="section-slider" class="section-content hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <p class="text-gray-500">Manage the hero slideshow images.</p>
+                    <button onclick="addSliderImage()" class="bg-black dark:bg-white text-white dark:text-black px-4 py-2 text-sm font-bold rounded-lg uppercase tracking-wider hover:opacity-90">Add Slide</button>
+                </div>
+                <div id="slider-list" class="grid grid-cols-1 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+                <button onclick="saveSlider()" class="w-full bg-black dark:bg-white text-white dark:text-black font-bold uppercase tracking-widest py-3 rounded-lg hover:opacity-90 transition-opacity">Save Changes</button>
+            </div>
+
+            <!-- SERVICES SECTION -->
+            <div id="section-services" class="section-content hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <p class="text-gray-500">Manage your service menu and pricing.</p>
+                    <button onclick="addService()" class="bg-black dark:bg-white text-white dark:text-black px-4 py-2 text-sm font-bold rounded-lg uppercase tracking-wider hover:opacity-90">Add Service</button>
+                </div>
+                <div id="services-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <button onclick="saveServices()" class="w-full bg-black dark:bg-white text-white dark:text-black font-bold uppercase tracking-widest py-3 rounded-lg hover:opacity-90 transition-opacity">Save Changes</button>
+            </div>
+
+            <!-- GALLERY SECTION -->
+            <div id="section-gallery" class="section-content hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <p class="text-gray-500">Update photos in the gallery grid.</p>
+                    <button onclick="addGalleryItem()" class="bg-black dark:bg-white text-white dark:text-black px-4 py-2 text-sm font-bold rounded-lg uppercase tracking-wider hover:opacity-90">Add Photo</button>
+                </div>
+                <div id="gallery-list" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+                <button onclick="saveGallery()" class="w-full bg-black dark:bg-white text-white dark:text-black font-bold uppercase tracking-widest py-3 rounded-lg hover:opacity-90 transition-opacity">Save Changes</button>
+            </div>
+
+            <!-- INFO SECTION -->
+            <div id="section-info" class="section-content hidden space-y-6">
+                <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-gray-200 dark:border-white/10 shadow-sm">
+                    <h3 class="font-bold text-lg mb-4">Contact Information</h3>
+                    <div class="grid gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Address</label>
+                            <textarea id="info-address" class="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded p-2" rows="3"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">WhatsApp Link</label>
+                            <input type="text" id="info-whatsapp" class="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded p-2">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Instagram Link</label>
+                            <input type="text" id="info-instagram" class="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded p-2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-gray-200 dark:border-white/10 shadow-sm">
+                    <h3 class="font-bold text-lg mb-4">Opening Hours (Daily)</h3>
+                    <div id="hours-list" class="grid gap-3">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+                
+                <button onclick="saveInfo()" class="w-full bg-black dark:bg-white text-white dark:text-black font-bold uppercase tracking-widest py-3 rounded-lg hover:opacity-90 transition-opacity">Save Changes</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- AUTH CHECK ---
+        if (localStorage.getItem('isAdminAuthenticated') !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+
+        async function logout() {
+            await fetch('api.php?action=logout');
+            localStorage.removeItem('isAdminAuthenticated');
+            window.location.href = 'admin-login.html';
+        }
+
+        // --- DATA MANAGEMENT ---
+        let currentData = {
+            slider: [],
+            services: [],
+            gallery: [],
+            info: { address: '', whatsapp: '', instagram: '', hours: [] }
+        };
+
+        // UI HELPERS
+        function showLoading(show) {
+            document.body.style.cursor = show ? 'wait' : 'default';
+        }
+
+        async function fetchAllData() {
+            showLoading(true);
+            try {
+                // Modified: Prefer data.json for Static/Vercel compatibility on READ
+                let response = await fetch('data.json?v=' + new Date().getTime());
+                
+                if(!response.ok) {
+                    // Fallback to API
+                    response = await fetch('api.php?action=get');
+                }
+
+                if(response.ok) {
+                   const data = await response.json();
+                   // data.json returns object directly, api.php might return {error:...} or data? 
+                   // Assuming structure is compatible as per index.html
+                   if(data && !data.error) {
+                       currentData = data;
+                   } else if (data) {
+                       currentData = data;
+                   }
+                }
+                render();
+                populateInfoForm();
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                alert("Error loading data. Make sure data.json exists.");
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function saveData() {
+            showLoading(true);
+            try {
+                const response = await fetch('api.php?action=save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(currentData)
+                });
+                
+                // If we are on Vercel/Static, api.php will 404 or return text
+                const contentType = response.headers.get("content-type");
+                if (!response.ok || !contentType || !contentType.includes("application/json")) {
+                    alert("DEMO MODE / VERCEL: Saving is disabled on static hosting because there is no PHP backend. \n\nChanges are reflected locally in the UI until refresh.");
+                    render(); // reflect changes in UI anyway
+                    return;
+                }
+
+                const result = await response.json();
+                if(result.status === 'success') {
+                    render(); // refresh UI
+                    // alert("Saved!");
+                } else {
+                    alert("Save failed: " + result.message);
+                }
+            } catch (error) {
+                console.error("Save Error:", error);
+                // On Vercel, fetch to api.php might fail completely
+                alert("DEMO MODE / VERCEL: Saving is disabled on static hosting. Changes are temporary.");
+                render();
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // --- IMAGE UPLOAD ---
+        async function uploadFile(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            const response = await fetch('api.php?action=upload', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+            if(result.status === 'success') {
+                return result.url;
+            } else {
+                throw new Error(result.message);
+            }
+        }
+
+        // --- UI FUNCTIONS ---
+        function formatCurrency(input) {
+            // Remove non-digit characters
+            let value = input.value.replace(/[^0-9]/g, '');
+            
+            if (value) {
+                // Parse integer and format with thousands separator
+                value = parseInt(value, 10).toLocaleString('id-ID');
+                // Prefix with Rp (no dot as per request "ada RP. nya" usually implies Rp or Rp. but standard is Rp) -> User said "RP. nya" and "otomatis ada titiknya" (dot for thousands).
+                // Let's us Rp. as requested or just standard Rp.
+                // Standard IDR is Rp 10.000. User asked for "RP."
+                input.value = 'Rp ' + value;
+            } else {
+                input.value = '';
+            }
+        }
+
+        function runInitialRender() {
+            switchTab('services'); 
+            fetchAllData(); 
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            
+            const titles = { 'slider': 'Slider Images', 'services': 'Services Menu', 'gallery': 'Photo Gallery', 'info': 'Shop Info' };
+            document.getElementById('page-title').innerText = titles[tabId];
+        }
+
+        function render() {
+            // Render Slider
+            const sliderContainer = document.getElementById('slider-list');
+            if(sliderContainer) {
+                sliderContainer.innerHTML = (currentData.slider || []).map((url, index) => `
+                    <div class="flex gap-4 items-center bg-white dark:bg-surface-dark p-3 rounded-lg border border-gray-200 dark:border-white/10 group">
+                        <img src="${url}" class="w-24 h-16 object-cover rounded bg-gray-100 border border-gray-200 dark:border-white/5">
+                        <span class="flex-1 font-bold text-sm text-gray-700 dark:text-gray-300">Slide ${index + 1}</span>
+                        <button onclick="deleteSlider(${index})" class="text-red-500 p-2 hover:bg-red-50 rounded"><span class="material-symbols-outlined">delete</span></button>
+                    </div>
+                `).join('');
+            }
+
+            // Render Services
+            const servicesContainer = document.getElementById('services-list');
+            if(servicesContainer) {
+                servicesContainer.innerHTML = (currentData.services || []).map((svc, index) => `
+                    <div class="bg-white dark:bg-surface-dark p-4 rounded-lg border border-gray-200 dark:border-white/10 flex gap-4 relative group/card">
+                        
+                        <!-- Delete Button -->
+                        <button onclick="deleteService(${index})" class="absolute top-2 right-2 text-red-500 hover:text-red-700 z-10 p-1 bg-white dark:bg-black/50 rounded-full"><span class="material-symbols-outlined text-lg">close</span></button>
+
+                        <!-- Image Section -->
+                        <div class="w-24 h-24 shrink-0 relative group/image cursor-pointer overflow-hidden rounded-md bg-gray-100 dark:bg-white/5 border border-dashed border-gray-300 dark:border-white/20 hover:border-black dark:hover:border-white transition-colors" onclick="triggerServiceUpload(${index})">
+                            ${svc.img ? 
+                                `<img src="${svc.img}" class="w-full h-full object-cover">` : 
+                                `<div class="w-full h-full flex items-center justify-center text-gray-400"><span class="material-symbols-outlined">add_photo_alternate</span></div>`
+                            }
+                            
+                            <!-- Hover Name Effect -->
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/image:opacity-100 transition-opacity flex items-center justify-center p-1">
+                                <span class="text-white text-[10px] uppercase font-bold text-center leading-tight">${svc.name || 'Service'}</span>
+                            </div>
+                            
+                            <!-- Upload Label (Hidden visual aid) -->
+                            <div class="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-[8px] text-center py-1 opacity-0 group-hover/image:opacity-100 transition-opacity">
+                                Change Image
+                            </div>
+                        </div>
+
+                        <!-- Inputs Section -->
+                        <div class="flex-1 space-y-2">
+                            <div>
+                                <label class="text-[10px] uppercase font-bold text-gray-400">Name</label>
+                                <input type="text" value="${svc.name}" onchange="updateServiceData(${index}, 'name', this.value)" class="font-bold bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded w-full text-sm focus:ring-1 focus:ring-black dark:focus:ring-white">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase font-bold text-gray-400">Description</label>
+                                <input type="text" value="${svc.desc}" onchange="updateServiceData(${index}, 'desc', this.value)" class="w-full text-xs text-black dark:text-gray-300 bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded focus:ring-1 focus:ring-black dark:focus:ring-white">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase font-bold text-gray-400">Price</label>
+                                <input type="text" value="${svc.price}" oninput="formatCurrency(this)" onchange="updateServiceData(${index}, 'price', this.value)" class="w-full font-black text-sm bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded focus:ring-1 focus:ring-black dark:focus:ring-white">
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Render Gallery
+            const galleryContainer = document.getElementById('gallery-list');
+            if(galleryContainer) {
+                galleryContainer.innerHTML = (currentData.gallery || []).map((item, index) => `
+                    <div class="relative group aspect-[3/4] bg-gray-100 rounded overflow-hidden">
+                        <img src="${item.img}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 p-2">
+                             <input type="text" value="${item.label}" onchange="updateGallery(${index}, 'label', this.value)" class="w-full text-xs bg-white text-black p-1 rounded mb-2" placeholder="Label">
+                            <button onclick="deleteGallery(${index})" class="text-white bg-red-500 px-3 py-1 rounded text-xs uppercase font-bold">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function populateInfoForm() {
+            if(!currentData.info) return;
+            document.getElementById('info-address').value = currentData.info.address || '';
+            document.getElementById('info-whatsapp').value = currentData.info.whatsapp || '';
+            document.getElementById('info-instagram').value = currentData.info.instagram || '';
+
+            const hoursContainer = document.getElementById('hours-list');
+            if (hoursContainer) {
+                // Default days if empty
+                const defaultDays = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+                let hoursData = currentData.info.hours;
+
+                // Migration/Fallback: If it's old format or empty, create default array
+                if (!Array.isArray(hoursData) || hoursData.length === 0) {
+                     hoursData = defaultDays.map(day => ({ day: day, time: '10:00 - 21:00', isOpen: true }));
+                }
+
+                hoursContainer.innerHTML = hoursData.map((h, i) => `
+                    <div class="p-3 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-lg flex flex-col sm:flex-row sm:items-center gap-3 transition-colors hover:border-gray-300 dark:hover:border-white/20">
+                        <div class="w-full sm:w-28 flex-shrink-0">
+                           <input type="text" value="${h.day}" class="w-full font-bold bg-transparent border-none text-sm p-0 focus:ring-0 text-gray-800 dark:text-gray-200 uppercase tracking-wider" readonly tabindex="-1">
+                        </div>
+                        <div class="flex-grow w-full">
+                            <input type="text" id="hour-time-${i}" value="${h.time}" class="w-full bg-white dark:bg-black/40 border border-gray-200 dark:border-white/10 rounded px-3 py-2 text-sm focus:ring-1 focus:ring-black dark:focus:ring-white focus:outline-none transition-shadow" placeholder="e.g. 10:00 - 21:00">
+                        </div>
+                        <div class="flex items-center gap-2 sm:justify-end min-w-[80px]">
+                             <input type="checkbox" id="hour-open-${i}" ${h.isOpen !== false ? 'checked' : ''} class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black cursor-pointer bg-white">
+                             <label for="hour-open-${i}" class="text-xs font-bold uppercase text-gray-500 cursor-pointer select-none">Open</label>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // --- ACTION HANDLERS ---
+        
+        // Slider
+        window.addSliderImage = async () => {
+             const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if(file) {
+                    try {
+                        const url = await uploadFile(file);
+                        currentData.slider.push(url);
+                        render();
+                    } catch(err) {
+                        alert("Upload failed: " + err.message);
+                    }
+                }
+            };
+            input.click();
+        };
+        window.deleteSlider = (index) => {
+            if(confirm('Delete this slide? (You must click Save to confirm changes)')) {
+                currentData.slider.splice(index, 1);
+                render();
+            }
+        };
+
+        window.saveSlider = () => {
+            saveData();
+            alert("Slider updated successfully!");
+        };
+
+        // Services
+        window.addService = () => {
+            currentData.services.push({ name: "New Service", desc: "Description", price: "Rp 0", img: "" });
+            render(); // Only re-render, do not save yet
+        };
+        window.updateServiceData = (index, field, val) => {
+            currentData.services[index][field] = val;
+            // No save, just local update
+        };
+        window.triggerServiceUpload = (index) => {
+             const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if(file) {
+                    try {
+                        const url = await uploadFile(file);
+                        currentData.services[index].img = url;
+                        render(); // Re-render to show image
+                    } catch(err) {
+                        alert("Upload failed: " + err.message);
+                    }
+                }
+            };
+            input.click();
+        };
+        window.deleteService = (index) => {
+            if(confirm('Remove this service from the list? (You must click Save to confirm changes)')) {
+                currentData.services.splice(index, 1);
+                render();
+            }
+        };
+        window.saveServices = () => {
+            saveData();
+            alert("Services updated successfully!");
+        };
+
+        // Gallery
+        window.addGalleryItem = () => {
+             const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if(file) {
+                    try {
+                        const url = await uploadFile(file);
+                        currentData.gallery.push({ img: url, label: "New Photo" });
+                        render();
+                    } catch(err) {
+                        alert("Upload failed: " + err.message);
+                    }
+                }
+            };
+            input.click();
+        };
+        window.updateGallery = (index, field, val) => {
+            currentData.gallery[index][field] = val;
+            // No save, local update only
+        };
+        window.deleteGallery = (index) => {
+            if(confirm('Delete this photo? (You must click Save to confirm changes)')) {
+                currentData.gallery.splice(index, 1);
+                render();
+            }
+        };
+
+        window.saveGallery = () => {
+            saveData();
+            alert("Gallery updated successfully!");
+        };
+
+        // Info
+        window.saveInfo = () => {
+            currentData.info = {
+                address: document.getElementById('info-address').value,
+                whatsapp: document.getElementById('info-whatsapp').value,
+                instagram: document.getElementById('info-instagram').value,
+                hours: []
+            };
+
+            // Collect hours
+            const hoursContainer = document.getElementById('hours-list');
+            if(hoursContainer) {
+                const rows = hoursContainer.children;
+                for(let i=0; i<rows.length; i++) {
+                     const day = rows[i].querySelector('input[readonly]').value;
+                     const time = document.getElementById(`hour-time-${i}`).value;
+                     const isOpen = document.getElementById(`hour-open-${i}`).checked;
+                     currentData.info.hours.push({ day, time, isOpen });
+                }
+            }
+            saveData();
+            alert('Shop info updated!');
+        };
+        
+        // Start
+        runInitialRender();
+    </script>
+</body>
+</html>

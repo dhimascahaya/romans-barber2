@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Roman's Barber Shop - Potongan Rambut Pria Terbaik di Bumiayu</title>
+    <meta name="description" content="Roman's Barber Shop menawarkan layanan cukur rambut pria premium di Kalijurang, Bumiayu. Dapatkan potongan terbaik dengan harga terjangkau.">
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#171717",
+              secondary: "#525252",
+              "background-light": "#ffffff",
+              "background-dark": "#000000",
+              "surface-dark": "#121212",
+            },
+            fontFamily: {
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            keyframes: {
+                'fade-in-up': {
+                    '0%': { opacity: '0', transform: 'translateY(20px)' },
+                    '100%': { opacity: '1', transform: 'translateY(0)' },
+                }
+            },
+            animation: {
+                'fade-in-up': 'fade-in-up 1s ease-out forwards',
+            }
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased selection:bg-black selection:text-white"
+  >
+    <div
+      class="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-gray-100 dark:border-white/10 shadow-sm"
+    >
+      <div class="max-w-6xl mx-auto w-full">
+      <div class="flex items-center justify-between p-4 pb-3">
+        <div class="flex items-center gap-3">
+          <img 
+            src="assets/img/icon.jpg" 
+            class="size-10 rounded-full object-cover border border-gray-200 dark:border-white/10" 
+            alt="Roman's Barber Logo"
+          >
+          <h2 class="text-xl font-black leading-tight tracking-tight uppercase">
+            Roman's Barber
+          </h2>
+        </div>
+        <div class="relative">
+          <button
+            id="menu-btn"
+            class="flex items-center justify-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+          >
+            <span class="material-symbols-outlined text-2xl">menu</span>
+          </button>
+          
+          <!-- Dropdown Menu -->
+          <div 
+            id="dropdown-menu" 
+            class="absolute right-0 top-full mt-2 w-56 bg-white dark:bg-surface-dark border border-gray-200 dark:border-white/10 rounded-lg shadow-xl opacity-0 invisible transform -translate-y-2 transition-all duration-200 z-50 origin-top-right"
+          >
+            <div class="p-2">
+              <a href="admin-login.html" class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5 rounded-md transition-colors group">
+                <span class="material-symbols-outlined text-xl group-hover:text-black dark:group-hover:text-white transition-colors">admin_panel_settings</span>
+                Login
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav
+        class="flex w-full overflow-x-auto no-scrollbar px-4 pb-3 gap-6 text-sm font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500"
+      >
+        <a
+          class="shrink-0 text-black dark:text-white border-b-2 border-black dark:border-white pb-1"
+          href="#home"
+          >Home</a
+        >
+        <a
+          class="shrink-0 hover:text-black dark:hover:text-white transition-colors pb-1"
+          href="#services"
+          >Services</a
+        >
+        <a
+          class="shrink-0 hover:text-black dark:hover:text-white transition-colors pb-1"
+          href="#gallery"
+          >Gallery</a
+        >
+        <a
+          class="shrink-0 hover:text-black dark:hover:text-white transition-colors pb-1"
+          href="#contact"
+          >Contact</a
+        >
+      </nav>
+      </div>
+    </div>
+    
+    <!-- HERO SECTION WITH SLIDER -->
+    <section class="relative w-full" id="home">
+      <div class="@container max-w-6xl mx-auto">
+        <div class="@[480px]:p-4">
+          <div class="relative flex min-h-[500px] flex-col items-center justify-center overflow-hidden @[480px]:rounded-xl text-center bg-black">
+              
+              <!-- SLIDER WRAPPER -->
+              <!-- Added -translate-x-0 class as starting point, will be updated by JS -->
+              <div id="hero-slider" class="absolute inset-0 flex w-full h-full transition-transform duration-[1500ms] cubic-bezier(0.4, 0, 0.2, 1)">
+                  <!-- Slides will be injected here by JS -->
+              </div>
+
+              <!-- OVERLAY GRADIENT -->
+              <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/95 z-10 pointer-events-none"></div>
+
+              <!-- CONTENT -->
+              <div class="relative z-20 flex flex-col gap-6 max-w-lg p-6 animate-fade-in-up">
+                  <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+                  
+                  <div class="flex items-center justify-center gap-3 mb-2 opacity-80">
+                      <span class="h-[1px] w-8 bg-white/60"></span>
+                      <span class="text-xs font-bold tracking-[0.3em] uppercase text-white">Est. 2024</span>
+                      <span class="h-[1px] w-8 bg-white/60"></span>
+                  </div>
+                  
+                  <h1 class="text-white text-5xl font-black leading-[1.05] tracking-tighter drop-shadow-2xl">
+                      Sharp Style <br/>
+                      <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500">Every Time</span>
+                  </h1>
+                  
+                  <p class="text-gray-300 text-base font-medium leading-relaxed max-w-[32ch] mx-auto mt-2">
+                      Memberikan potongan terbaik untuk menunjang penampilan dan karakter Anda.
+                  </p>
+
+
+              </div>
+
+              <!-- DECORATION -->
+              <div class="absolute bottom-6 flex gap-2 z-20">
+                  <div class="w-8 h-1 bg-white rounded-full"></div>
+                  <div class="w-2 h-1 bg-white/30 rounded-full"></div>
+                  <div class="w-2 h-1 bg-white/30 rounded-full"></div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="py-12 px-4 bg-background-light dark:bg-background-dark"
+      id="services"
+    >
+      <div class="flex flex-col items-center gap-3 mb-10">
+        <span
+          class="material-symbols-outlined text-black dark:text-white text-3xl"
+          >content_cut</span
+        >
+        <h2 class="text-3xl font-black tracking-tight uppercase">
+          Our Services
+        </h2>
+        <div class="w-12 h-[2px] bg-black dark:bg-white rounded-full"></div>
+      </div>
+      <div id="services-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto fade-up-element">
+        <!-- Static content as fallback, will be replaced by JS -->
+        <div class="flex items-center justify-between p-5 bg-white dark:bg-surface-dark rounded-lg border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md transition-all">
+          <div class="flex flex-col gap-1">
+            <h3 class="font-bold text-lg tracking-tight">Gentleman's Cut</h3>
+            <p class="text-gray-500 text-xs uppercase tracking-wide">Precision cut, wash & style</p>
+          </div>
+          <div class="text-black dark:text-white font-black text-xl">Rp 85.000</div>
+        </div>
+        <div class="flex items-center justify-between p-5 bg-white dark:bg-surface-dark rounded-lg border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md transition-all">
+          <div class="flex flex-col gap-1">
+             <h3 class="font-bold text-lg tracking-tight">Beard Sculpting</h3>
+             <p class="text-gray-500 text-xs uppercase tracking-wide">Trim, shape & razor line</p>
+          </div>
+          <div class="text-black dark:text-white font-black text-xl">Rp 55.000</div>
+        </div>
+        <div class="flex items-center justify-between p-5 bg-white dark:bg-surface-dark rounded-lg border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md transition-all">
+          <div class="flex flex-col gap-1">
+             <h3 class="font-bold text-lg tracking-tight">Hot Towel Shave</h3>
+             <p class="text-gray-500 text-xs uppercase tracking-wide">Traditional straight razor shave</p>
+          </div>
+          <div class="text-black dark:text-white font-black text-xl">Rp 65.000</div>
+        </div>
+        <div class="flex items-center justify-between p-5 bg-white dark:bg-surface-dark rounded-lg border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md transition-all">
+           <div class="flex flex-col gap-1">
+             <h3 class="font-bold text-lg tracking-tight">Kid's Cut</h3>
+             <p class="text-gray-500 text-xs uppercase tracking-wide">For gentlemen under 12</p>
+           </div>
+           <div class="text-black dark:text-white font-black text-xl">Rp 60.000</div>
+        </div>
+        <div class="flex items-center justify-between p-5 bg-white dark:bg-surface-dark rounded-lg border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md transition-all">
+           <div class="flex flex-col gap-1">
+             <h3 class="font-bold text-lg tracking-tight">The Full Roman</h3>
+             <p class="text-gray-500 text-xs uppercase tracking-wide">Haircut + Beard + Facial</p>
+           </div>
+           <div class="text-black dark:text-white font-black text-xl">Rp 150.000</div>
+        </div>
+      </div>
+    </section>
+    <section class="py-12 px-4 bg-gray-50 dark:bg-black" id="gallery">
+      <div class="flex flex-col items-center gap-3 mb-10">
+        <span
+          class="material-symbols-outlined text-black dark:text-white text-3xl"
+          >photo_camera</span
+        >
+        <h2 class="text-3xl font-black tracking-tight uppercase">Gallery</h2>
+        <div class="w-12 h-[2px] bg-black dark:bg-white rounded-full"></div>
+      </div>
+      <div id="gallery-container" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-5xl mx-auto fade-up-element" style="transition-delay: 200ms;">
+        <!-- Populated by JS -->
+        <div
+          class="group relative aspect-[3/4] overflow-hidden bg-gray-200 grayscale hover:grayscale-0 transition-all duration-500"
+        >
+          <img
+            alt="Close up of a man getting a beard trim"
+            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Close up of a man getting a beard trim"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXIAz70PqPS3_FHKeVTzPjjKcroWl6comg-zgbmf484FhISDLn41we1TmfVWm6IPrcDHb25tCKqKpCSrGNiNJpD30oWDe5Hkqc4BoNicQSVEioeTBWH0H-x1V-8hZflzn-BUuETW5H7wVwFF4IFDdNUx9znuWYG50EJqMcVBY3TdWJgB_7mck9tcidrMoVhTwPsXa6XgZqVLXuWVYgQTFLC5vsy76wAETRiKJQlHMOUkO6sDwkS5mwqCgp4Lg82dCZCZW0Dfzevpnv"
+          />
+          <div
+            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3"
+          >
+            <div
+              class="border border-white px-3 py-1 text-white text-xs font-bold uppercase tracking-widest"
+            >
+              Beard Trim
+            </div>
+          </div>
+        </div>
+        <div
+          class="group relative aspect-[3/4] overflow-hidden bg-gray-200 grayscale hover:grayscale-0 transition-all duration-500"
+        >
+          <img
+            alt="Barber styling hair with scissors"
+            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Barber styling hair with scissors"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9cLJCcpvfJrBpEf_6SiS15GbKKo48ciBf95Jk9unUiS3Az15KcDObkQM57wdocbF2fdUqODZaTmYZbwm88gT7HxtS3n8qYmzymywO_Nx18B4_HImeQhNpi77YN2rjxsAEYBM_jwdw07MLbU195KfQR17e4np36DAgEnTwsdyYT1bACclcFeL3njzL322DIhp1SOYbYfZX_vUT6S_kRo6gCp2hjI9kyuTLsaGcGp4FKxr00iSPT8OrEkl3ABn3SbBqxEExTovpXmhH"
+          />
+          <div
+            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3"
+          >
+            <div
+              class="border border-white px-3 py-1 text-white text-xs font-bold uppercase tracking-widest"
+            >
+              Scissor Cut
+            </div>
+          </div>
+        </div>
+        <div
+          class="group relative aspect-[3/4] overflow-hidden bg-gray-200 grayscale hover:grayscale-0 transition-all duration-500"
+        >
+          <img
+            alt="Man looking in mirror after haircut"
+            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Man looking in mirror after haircut"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOBb5hZ7u7Ye-ohy8Ys_LQRDvWiK4L08wDeUz-lj4H_sA88wk1Sa0HVS_H4I_Fdzxnox6EI2a9pbdR2JG-9VjNFy-bMQElZTA-CWcabOhSe_5zYCOQ--LsGcfn255gRcJ5c6bLRLOQZ5xVxZY9rtOOeHdbjIRePSDHystrybZbRomHEBz9-YtP2J6WMvB7L2OvI0q1LIamzRcb9ffuY8Y_9bM4gyg6-t3pm8rGfRDWG6M8_iY7AKYrP8oV2Rhy2CMllzPcT-KM7hv-"
+          />
+          <div
+            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3"
+          >
+            <div
+              class="border border-white px-3 py-1 text-white text-xs font-bold uppercase tracking-widest"
+            >
+              Fade
+            </div>
+          </div>
+        </div>
+        <div
+          class="group relative aspect-[3/4] overflow-hidden bg-gray-200 grayscale hover:grayscale-0 transition-all duration-500"
+        >
+          <img
+            alt="Barber tools and pomade on a shelf"
+            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="Barber tools and pomade on a shelf"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLF3l3A_W9JfVRvVZqkUMsl9fhRrQ2mZW56iU7jWpJoFDwjdRP7WVocPWbl-LB5jI4W_uDoowO5pWtZoEgkN-WRSxpnPkOrPtgQcPReaWJfsuzeF9Q-S_5T-TzAzMZRF9Pjvbtcljbam8LTLzBG9_7--We9o9rwvAhVSZ-5v2A4qRkviZBO3_lQwA0ipibtYOzSnIDFxr_9_OlugLEVjHXeMaBh8fzOCYI9GbLDF2XYKMZMZzKc06BwafvGF_6v1VWEEY2W1AoKW2d"
+          />
+          <div
+            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3"
+          >
+            <div
+              class="border border-white px-3 py-1 text-white text-xs font-bold uppercase tracking-widest"
+            >
+              Tools
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 flex justify-center">
+        <button
+          class="px-6 py-3 text-sm font-bold text-black dark:text-white uppercase tracking-widest border border-black dark:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+        >
+          View All Works
+        </button>
+      </div>
+    </section>
+    <section
+      class="py-12 px-4 bg-background-light dark:bg-background-dark"
+      id="contact"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col items-center gap-3 mb-10">
+          <span
+            class="material-symbols-outlined text-black dark:text-white text-3xl"
+            >location_on</span
+          >
+          <h2 class="text-3xl font-black tracking-tight uppercase">Visit Us</h2>
+          <div class="w-12 h-[2px] bg-black dark:bg-white rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full px-4 md:px-0">
+          <!-- Left Column: Links & Info -->
+          <div class="flex flex-col gap-6 h-full">
+            <div class="grid grid-cols-2 gap-4">
+              <a
+                id="link-whatsapp"
+                class="flex flex-col items-center justify-center p-4 rounded-none bg-gray-50 dark:bg-white/5 text-black dark:text-white border border-gray-200 dark:border-white/10 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all group"
+                href="#"
+              >
+                <img src="assets/img/whatsapp.png" class="w-8 h-8 mb-1 object-contain" alt="WhatsApp">
+                <span class="font-bold text-sm tracking-wide">WhatsApp</span>
+              </a>
+              <a
+                id="link-instagram"
+                class="flex flex-col items-center justify-center p-4 rounded-none bg-gray-50 dark:bg-white/5 text-black dark:text-white border border-gray-200 dark:border-white/10 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all group"
+                href="#"
+              >
+                <img src="assets/img/instagram.png" class="w-8 h-8 mb-1 object-contain" alt="Instagram">
+                <span class="font-bold text-sm tracking-wide">Instagram</span>
+              </a>
+            </div>
+            <div
+              class="bg-white dark:bg-surface-dark p-6 rounded-none border border-gray-200 dark:border-white/10 shadow-sm flex-grow"
+            >
+              <h3
+                class="text-lg font-bold mb-4 flex items-center gap-2 uppercase tracking-wide"
+              >
+                <span class="material-symbols-outlined text-black dark:text-white"
+                  >storefront</span
+                >
+                Roman's Barber
+              </h3>
+              <p id="info-address" class="text-gray-500 text-sm mb-6 leading-relaxed">
+                Kalijurang, Kec. Bumiayu,<br />
+                Kabupaten Brebes, Jawa Tengah 52273<br />
+                Indonesia
+              </p>
+              <div
+                id="hours-container"
+                <!-- Populated by JS -->
+                <div id="hours-list" class="flex flex-col gap-3">
+                    <div class="flex justify-between text-sm">
+                      <span class="text-gray-400 font-medium">Loading...</span>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Column: Map -->
+          <div
+            class="relative w-full h-full min-h-[300px] overflow-hidden shadow-lg border border-gray-200 dark:border-white/10 grayscale hover:grayscale-0 transition-all"
+          >
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d247.36331791233604!2d109.00030220337241!3d-7.262101518413359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sid!4v1766919113158!5m2!1sen!2sid" 
+              class="w-full h-full border-0" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="py-12 bg-black text-center border-t border-white/10">
+      <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col items-center justify-center gap-4 mb-4">
+        <div
+          class="flex items-center justify-center size-12 rounded-full border border-white/20 text-white"
+        >
+          <span class="material-symbols-outlined">content_cut</span>
+        </div>
+        <span class="font-black tracking-[0.3em] uppercase text-white text-lg"
+          >Roman's Barber</span
+        >
+      </div>
+      <p class="text-gray-600 text-xs tracking-wider">
+        © 2025 Roman's Barber. All Rights Reserved.
+      </p>
+      </div>
+    </footer> <!-- Fixed footer tag -->
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/6285867169145?text=Halo%20saya%20ingin%20booking" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-xl hover:scale-110 transition-transform flex items-center justify-center animate-bounce duration-[2000ms]">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="w-8 h-8 filter brightness-0 invert">
+    </a>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- DATA LOADING & RENDERING ---
+            loadData();
+
+            async function loadData() {
+                try {
+                    // Try to fetch data.json directly (Works on Vercel/Static & Local)
+                    // Note: 'api.php?action=get' was used previously but data.json is compatible for reading.
+                    const response = await fetch('data.json?v=' + new Date().getTime()); // Cache buster
+                    if (response.ok) {
+                        const data = await response.json();
+                        if(data) {
+                            renderContent(data);
+                        }
+                    } else {
+                        throw new Error("Data not found");
+                    }
+                } catch (error) {
+                    // Fallback to API if JSON fail (rare) or just log error
+                     try {
+                        const response = await fetch('api.php?action=get');
+                        if (response.ok) {
+                             const data = await response.json();
+                             renderContent(data);
+                        }
+                     } catch(err) {
+                        console.log("Could not load data. Falling back to default.");
+                     }
+                }
+            }
+
+            function renderContent(data) {
+                // 1. Render Slider
+                const sliderEl = document.getElementById('hero-slider');
+                if (sliderEl && data.slider && data.slider.length > 0) {
+                    sliderEl.innerHTML = data.slider.map(url => `
+                        <div class="w-full h-full min-w-full flex-shrink-0 bg-cover bg-center grayscale-[30%]" 
+                                style='background-image: url("${url}");'>
+                        </div>
+                    `).join('');
+                    // Restart animation after content update
+                    startSliderAnimation();
+                }
+
+                // 2. Render Services
+                // 2. Render Services
+                const servicesEl = document.getElementById('services-list');
+                if (servicesEl && data.services) {
+                    servicesEl.innerHTML = data.services.map((svc, index) => `
+                        <div class="fade-up-element flex items-center justify-between p-5 bg-white dark:bg-surface-dark rounded-lg border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md transition-all group" style="transition-delay: ${index * 100}ms">
+                            <div class="flex items-center gap-4">
+                                ${svc.img ? `<img src="${svc.img}" class="w-16 h-16 object-cover rounded-md shadow-sm border border-gray-200 dark:border-white/10" alt="${svc.name}">` : ''}
+                                <div class="flex flex-col gap-1">
+                                    <h3 class="font-bold text-lg tracking-tight text-gray-900 dark:text-gray-100 group-hover:text-black dark:group-hover:text-white transition-colors">${svc.name}</h3>
+                                    <p class="text-gray-500 text-xs uppercase tracking-wide">${svc.desc}</p>
+                                </div>
+                            </div>
+                            <div class="text-black dark:text-white font-black text-xl shrink-0 ml-4">${svc.price}</div>
+                        </div>
+                    `).join('');
+                }
+
+                // 3. Render Gallery
+                // 3. Render Gallery
+                const galleryEl = document.getElementById('gallery-container');
+                if (galleryEl && data.gallery) {
+                    galleryEl.innerHTML = data.gallery.map((item, index) => `
+                        <div class="fade-up-element group relative aspect-[3/4] overflow-hidden bg-gray-200 grayscale hover:grayscale-0 transition-all duration-500" style="transition-delay: ${index * 100}ms">
+                            <img alt="${item.label}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="${item.img}" />
+                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3">
+                                <div class="border border-white px-3 py-1 text-white text-xs font-bold uppercase tracking-widest">${item.label}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                // 4. Render Info
+                if (data.info) {
+                    const addrEl = document.getElementById('info-address');
+                    if (addrEl) addrEl.innerText = data.info.address;
+
+                    const waEl = document.getElementById('link-whatsapp');
+                    if (waEl) waEl.href = data.info.whatsapp || '#';
+
+                    const igEl = document.getElementById('link-instagram');
+                    if (igEl) igEl.href = data.info.instagram || '#';
+                    
+                    const hoursEl = document.getElementById('hours-container');
+                    if (hoursEl) {
+                        if (Array.isArray(data.info.hours)) {
+                            hoursEl.innerHTML = data.info.hours.map(h => `
+                                <div class="flex justify-between items-center text-sm p-3 bg-gray-50 dark:bg-white/5 rounded border border-gray-100 dark:border-white/10">
+                                    <span class="text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wide text-xs">${h.day}</span>
+                                    <span class="font-bold ${!h.isOpen ? 'text-red-500' : 'text-black dark:text-white'}">${h.isOpen ? h.time : 'Closed'}</span>
+                                </div>
+                            `).join('');
+                        } else if (data.info.hours && data.info.hours.weekdays) {
+                             // Fallback
+                             hoursEl.innerHTML = `
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400 font-medium">${data.info.hours.weekdays.days}</span>
+                                    <span class="font-bold">${data.info.hours.weekdays.time}</span>
+                                </div>
+                             `;
+                        }
+                    }
+                }
+                // Attach/Re-attach animations to new elements
+                attachScrollAnimations();
+            }
+            
+            // --- UI LOGIC ---
+
+            // Slider Animation
+            const slider = document.getElementById('hero-slider');
+            
+            // Function to start animation
+            function startSliderAnimation() {
+                if (!slider) return;
+                
+                // Clear any existing interval to avoid duplicates
+                if (slider.dataset.intervalId) {
+                    clearInterval(slider.dataset.intervalId);
+                }
+
+                const totalSlides = slider.children.length;
+                if(totalSlides > 1) {
+                     let index = 0;
+                     const intervalId = setInterval(() => {
+                        const count = slider.children.length; 
+                        if(count > 1) {
+                            index = (index + 1) % count;
+                            slider.style.transform = `translateX(-${index * 100}%)`;
+                        }
+                    }, 3000);
+                    slider.dataset.intervalId = intervalId;
+                }
+            }
+
+            // Start initially (will work if static content exists, or update when data loads)
+            startSliderAnimation();
+
+            // Scroll Animation Observer
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Animate once
+                    }
+                });
+            }, observerOptions);
+
+            function attachScrollAnimations() {
+                document.querySelectorAll('.fade-up-element').forEach(el => observer.observe(el));
+            }
+            
+            // Initial attach
+            attachScrollAnimations();
+            // Re-attach after dynamic content render (simple delay or call from renderContent could work better, but for now simple delay)
+            setTimeout(attachScrollAnimations, 1000);
+
+
+
+            // Menu Dropdown Logic
+            const menuBtn = document.getElementById('menu-btn');
+            const dropdownMenu = document.getElementById('dropdown-menu');
+            
+            if(menuBtn && dropdownMenu) {
+                menuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleMenu();
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!dropdownMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                        closeMenu();
+                    }
+                });
+            }
+
+            function toggleMenu() {
+                const isClosed = dropdownMenu.classList.contains('invisible');
+                if (isClosed) {
+                    openMenu();
+                } else {
+                    closeMenu();
+                }
+            }
+
+            function openMenu() {
+                dropdownMenu.classList.remove('invisible', 'opacity-0', '-translate-y-2');
+            }
+
+            function closeMenu() {
+                dropdownMenu.classList.add('invisible', 'opacity-0', '-translate-y-2');
+            }
+        });
+    </script>
+  </body>
+</html>
